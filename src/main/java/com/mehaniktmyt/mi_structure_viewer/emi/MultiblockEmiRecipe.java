@@ -42,11 +42,8 @@ public class MultiblockEmiRecipe extends BasicEmiRecipe {
     }
 
     private static Identifier id(MultiblockStructure structure) {
-        String path = structure.machine().getPath();
-        if (structure.alternative() != null && !structure.alternative().isBlank()) {
-            path += "#" + structure.alternative();
-        }
-        return Identifier.fromNamespaceAndPath("mi_structure_viewer", "/multiblock/" + path);
+        return Identifier.fromNamespaceAndPath("mi_structure_viewer", MultiblockRecipePath.of(
+                structure.machine().getNamespace(), structure.machine().getPath(), structure.alternative()));
     }
 
     private static int displayWidth(MultiblockStructure s) {
